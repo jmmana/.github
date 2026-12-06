@@ -39,14 +39,15 @@ def texts(svg: str) -> list[str | None]:
     [
         (0, "0"),
         (730, "730"),
+        (1026, "1.0K"),  # one decimal, like its neighbours, not "1K"
         (2134, "2.1K"),
         (7903, "7.9K"),
         (7999, "7.9K"),  # rounded down: a card never overstates
-        (10_000, "10K"),
+        (10_000, "10.0K"),
         (99_999, "99.9K"),
         (123_999, "123K"),
         (1_299_999, "1.2M"),
-        (2_000_000, "2M"),
+        (2_000_000, "2.0M"),
     ],
 )
 def test_short_is_compact_and_rounds_down(count: int, text: str) -> None:

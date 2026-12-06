@@ -39,14 +39,14 @@ PILL = {
 
 
 def short(count):
-    """Compact like the mockup (7.9K, 2.1K, 730), always rounded down so it never overstates."""
+    """Compact like the mockup (7.9K, 1.0K, 730), always rounded down so it never overstates."""
     if count < 1000:
         return str(count)
     if count < 100_000:
-        return f"{count // 100 / 10:g}K"
+        return f"{count // 100 / 10:.1f}K"
     if count < 1_000_000:
         return f"{count // 1000}K"
-    return f"{count // 100_000 / 10:g}M"
+    return f"{count // 100_000 / 10:.1f}M"
 
 
 def card(source, count, theme="dark", lang="en"):
