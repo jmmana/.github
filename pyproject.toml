@@ -20,7 +20,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PL", "N"]
 ignore = ["PLR0911", "PLR0912", "PLR0913", "PLR2004", "PLR0915", "PLR0917", "PLW0603"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["author", "cards", "chart", "icons", "registries", "showcase", "style"]
+known-first-party = ["author", "cards", "chart", "icons", "links", "registries", "showcase", "style"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

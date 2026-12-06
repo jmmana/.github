@@ -7,7 +7,7 @@ import base64
 from functools import cache
 from xml.sax.saxutils import escape
 
-from icons import ICONS
+from links import icon_path, pill_button
 from style import ASSETS, ORANGE, SLATE, glow, gradient, style, svg, text_width
 
 LOGO = ASSETS / "logo-face-132.png"  # 89x132, from https://warlockcode.com/logos/logo-face.png
@@ -90,7 +90,6 @@ def button(kind, label, lang="en"):
     """A contact button, 36 px tall, the same in both themes."""
     background, icon_color, labels = BUTTONS[kind]
     text = labels[lang] if labels else label
-    width = round(44 + text_width(text, 13, "600") + 16)
     if kind == "website":
         icon = (
             '<circle cx="23" cy="18" r="11" fill="#ffffff"/>'
@@ -98,12 +97,5 @@ def button(kind, label, lang="en"):
             f'width="{16 * LOGO_RATIO:.2f}" height="16"/>'
         )
     else:
-        icon = (
-            f'<path d="{ICONS[kind]}" transform="translate(14 9) scale(.75)" fill="{icon_color}"/>'
-        )
-    body = (
-        f"{style(numbers=False)}"
-        f'<rect width="{width}" height="36" rx="9" fill="{background}"/>{icon}'
-        f'<text class="l" x="42" y="22.6" font-size="13" fill="#ffffff">{escape(text)}</text>'
-    )
-    return svg(width, 36, escape(text), body)
+        icon = icon_path(kind, icon_color)
+    return pill_button(text, icon, background)

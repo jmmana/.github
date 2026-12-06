@@ -13,3 +13,12 @@ nuget = ["MyPackage"]
 # Optional overrides of showcase/author.toml for this repository.
 # [author]
 # tagline_en = "..."
+
+# Header buttons: where the project is listed, integrated or demonstrated (STANDARD.md section 2).
+# Icons: mcp, langchain, docker, github, npm, nuget, pypi, globe, book, play.
+# [[buttons]]
+# label = "Docs"
+# label_es = "Documentación"
+# icon = "book"
+# url = "https://example.com/docs"
+

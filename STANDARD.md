@@ -23,19 +23,62 @@ then gets only the author section.
 
 ## 2. README header, top to bottom
 
-1. **Project logo**: a `<picture>` with a light and a dark SVG, `width="380"`.
-2. **The promise**: `### One sentence that says what it is.`, then one plain paragraph.
-3. **Ecosystem buttons** (optional): where the project is listed or integrated, such as MCP
-   Registry or LangChain. These are SVG buttons shown at `height="36"`.
+Every header has the same shape. sqlguardllm is the reference:
+
+```markdown
+<div align="center">
+
+<picture>…project logo, light and dark, width="380"…</picture>
+
+### One sentence that says what the project is.
+
+One plain paragraph: what it does and for whom.
+
+<!-- from snippet.md: header -->
+…ecosystem buttons…
+
+…total downloads pill…
+
+…one card per registry…
+
+[![CI](…)](…) [![License](…)](…) [![Python](…)](…)   <!-- one row, flat style -->
+
+**English** · [Español](README.es.md)
+
+**[Docs](…)** · **[Demo](…)** · …
+
+</div>
+```
+
+1. **Project logo**: a `<picture>` with a light and a dark SVG. A full-width banner may replace it.
+2. **The promise**: `### One sentence`, then one paragraph. Nothing else goes above the
+   buttons: no badges and no language links.
+3. **Ecosystem buttons**: where the project is listed, integrated or demonstrated, such as the MCP
+   Registry, LangChain, a container image, live examples or the docs. Declare them under
+   `[[buttons]]` in `showcase.toml`. The action draws them in the same shape as the contact
+   buttons. Do not use `for-the-badge` shields here.
 4. **Total downloads**: the exact sum, in a blue pill.
 5. **One card per registry**, in the order PyPI, npm, NuGet. Show only the registries the
    project ships to.
-6. **Small badges**: CI, license, language version and one notable dependency, from shields.io.
-7. **Language switch and links**: `**English** · [Español](README.es.md)`, then Docs and similar.
+6. **Small badges**: one row in shields.io's default flat style, such as CI, license, language,
+   version and one notable dependency.
+7. **Language switch**: the current language in bold and the others as links. Then the most
+   useful links.
 
-Items 4 and 5 come from the images branch: paste them from `snippet.md` there. Do not use
+Items 3 to 5 come from the images branch: paste them from `snippet.md` there. Do not use
 shields.io for download counts. Its NuGet badge reads a search replica that can lag for days,
 and its npm badge is an 18-month total while npmjs.com shows a weekly one.
+
+### Buttons
+
+```toml
+[[buttons]]
+label = "MCP Registry"
+icon = "mcp"            # mcp, langchain, docker, github, npm, nuget, pypi, globe, book, play
+url = "https://registry.modelcontextprotocol.io/…"
+# label_es = "…"        # optional label per language
+# color = "#0f766e"     # optional; each icon has a default
+```
 
 ## 3. README footer
 

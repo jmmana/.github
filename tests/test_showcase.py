@@ -246,3 +246,35 @@ def test_main_end_to_end_never_goes_backwards(
     snippet = (out / "snippet.md").read_text(encoding="utf-8")
     assert "https://raw.githubusercontent.com/ada/engine/badges/pypi-light.svg" in snippet
     assert "npm-stat.com/charts.html?package=a&amp;from=2026-11-26" in snippet
+
+
+# --- header buttons ------------------------------------------------------------------------
+
+
+def test_header_buttons_come_first_and_share_the_contact_shape(tmp_path: Path) -> None:
+    config_file = tmp_path / "showcase.toml"
+    config_file.write_text(
+        'languages = ["en", "es"]\n[packages]\npypi = ["a"]\n'
+        '[[buttons]]\nlabel = "MCP Registry"\nicon = "mcp"\nurl = "https://example.com/mcp"\n'
+        '[[buttons]]\nlabel = "Live examples"\nlabel_es = "Ejemplos en vivo"\nicon = "play"\n'
+        'url = "https://example.com/demo"\n',
+        encoding="utf-8",
+    )
+    config = showcase.load(config_file)
+    files = showcase.draw(config, {"pypi": 5}, {"pypi": {}}, ["2026-12-01"], {}, "ada/engine")
+    assert texts(files["button-live-examples-es.svg"]) == ["Ejemplos en vivo"]
+    assert ET.fromstring(files["button-mcp-registry.svg"]).get("height") == "36"
+
+    text = showcase.snippet(config, {"pypi": 5}, {}, "ada/engine", "badges")
+    header = text.split("<!-- en: header")[1]
+    assert header.index("button-mcp-registry.svg") < header.index("total-light.svg")
+    assert 'href="https://example.com/demo"' in header
+
+
+def test_unknown_button_icon_fails_loudly(tmp_path: Path) -> None:
+    config_file = tmp_path / "showcase.toml"
+    config_file.write_text(
+        '[[buttons]]\nlabel = "X"\nicon = "nope"\nurl = "https://example.com"\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="unknown icon"):
+        showcase.load(config_file)
