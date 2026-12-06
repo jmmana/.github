@@ -249,7 +249,8 @@ def snippet(config, totals, history, repo, branch):
     for lang in config["languages"]:
         alt, head = ALT[lang], HEADINGS[lang]
         ecosystem = [
-            f'<a href="{entry["url"]}"><img alt="{button_label(entry, lang)}" '
+            f'<a href="{entry.get(f"url_{lang}") or entry["url"]}">'
+            f'<img alt="{button_label(entry, lang)}" '
             f'src="{base}/{file_name(entry["slug"], None, lang)}" height="36"></a>'
             for entry in config.get("buttons", [])
         ]

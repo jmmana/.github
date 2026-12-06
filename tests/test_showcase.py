@@ -257,7 +257,7 @@ def test_header_buttons_come_first_and_share_the_contact_shape(tmp_path: Path) -
         'languages = ["en", "es"]\n[packages]\npypi = ["a"]\n'
         '[[buttons]]\nlabel = "MCP Registry"\nicon = "mcp"\nurl = "https://example.com/mcp"\n'
         '[[buttons]]\nlabel = "Live examples"\nlabel_es = "Ejemplos en vivo"\nicon = "play"\n'
-        'url = "https://example.com/demo"\n',
+        'url = "https://example.com/demo"\nurl_es = "https://example.com/es/demo"\n',
         encoding="utf-8",
     )
     config = showcase.load(config_file)
@@ -269,6 +269,7 @@ def test_header_buttons_come_first_and_share_the_contact_shape(tmp_path: Path) -
     header = text.split("<!-- en: header")[1]
     assert header.index("button-mcp-registry.svg") < header.index("total-light.svg")
     assert 'href="https://example.com/demo"' in header
+    assert 'href="https://example.com/es/demo"' in text.split("<!-- es: header")[1]
 
 
 def test_unknown_button_icon_fails_loudly(tmp_path: Path) -> None:

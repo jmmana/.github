@@ -77,6 +77,7 @@ label = "MCP Registry"
 icon = "mcp"            # mcp, langchain, docker, github, npm, nuget, pypi, globe, book, play
 url = "https://registry.modelcontextprotocol.io/…"
 # label_es = "…"        # optional label per language
+# url_es = "…"          # optional link per language
 # color = "#0f766e"     # optional; each icon has a default
 ```
 
