@@ -1,0 +1,79 @@
+name: Showcase
+description: >-
+  Count a repository's downloads on PyPI, npm and NuGet, keep its history and draw its README
+  cards, chart and author strip onto an images branch. See STANDARD.md in jmmana/.github.
+inputs:
+  config:
+    description: Path of the repository's showcase config on its default branch.
+    default: .github/showcase.toml
+  branch:
+    description: Branch that holds the generated images. It is replaced on every change.
+    default: badges
+  token:
+    description: Token that can read the repository and push the images branch.
+    default: ${{ github.token }}
+outputs:
+  total:
+    description: Lifetime downloads across every configured registry.
+    value: ${{ steps.draw.outputs.total }}
+runs:
+  using: composite
+  steps:
+    - name: Fetch the config and the last history
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+        BRANCH: ${{ inputs.branch }}
+        TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        work="$RUNNER_TEMP/showcase"
+        rm -rf "$work" && mkdir -p "$work/out"
+        git init -q "$work/repo"
+        cd "$work/repo"
+        git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+        git fetch -q --depth=1 origin "$GITHUB_SHA"
+        git show "FETCH_HEAD:$CONFIG" > "$work/showcase.toml"
+        if git fetch -q --depth=1 origin "$BRANCH" 2>/dev/null; then
+          git show FETCH_HEAD:history.json > "$work/out/history.json" 2>/dev/null || true
+          echo "SHOWCASE_PREVIOUS_TREE=$(git rev-parse 'FETCH_HEAD^{tree}')" >> "$GITHUB_ENV"
+        fi
+        echo "SHOWCASE_WORK=$work" >> "$GITHUB_ENV"
+    - name: Count downloads and draw
+      id: draw
+      shell: bash
+      env:
+        BRANCH: ${{ inputs.branch }}
+      run: |
+        set -euo pipefail
+        python3 "$GITHUB_ACTION_PATH/showcase.py" --config "$SHOWCASE_WORK/showcase.toml" \
+          --out "$SHOWCASE_WORK/out" --repo "$GITHUB_REPOSITORY" --branch "$BRANCH"
+        echo "total=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["total"])' \
+          "$SHOWCASE_WORK/out/summary.json")" >> "$GITHUB_OUTPUT"
+    - name: Publish the images branch
+      shell: bash
+      env:
+        BRANCH: ${{ inputs.branch }}
+        TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        cd "$SHOWCASE_WORK/out"
+        cat > README.md <<EOF
+        # README images for ${GITHUB_REPOSITORY}
+
+        Drawn every hour by the [showcase action](https://github.com/jmmana/.github/tree/main/showcase)
+        from \`.github/showcase.toml\`. Do not edit: each run replaces this branch.
+        \`snippet.md\` holds the README blocks that use these images.
+        EOF
+        git init -q -b "$BRANCH"
+        git add -A
+        git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Refresh README images"
+        if [ "$(git rev-parse 'HEAD^{tree}')" = "${SHOWCASE_PREVIOUS_TREE:-}" ]; then
+          echo "Nothing changed; the images branch stays as it is."
+          exit 0
+        fi
+        git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+          "HEAD:refs/heads/$BRANCH"
+        echo "Published $(git ls-files | wc -l | tr -d ' ') files to $BRANCH."

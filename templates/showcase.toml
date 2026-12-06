@@ -1,0 +1,15 @@
+# Read by the showcase action: https://github.com/jmmana/.github/blob/main/STANDARD.md
+# Copy to .github/showcase.toml.
+
+languages = ["en"]   # add "es" when the repository has README.es.md
+analytics = ""       # optional: a page the total and the chart link to
+
+# List only the registries this repository ships to. Leave the table empty for none.
+[packages]
+pypi = ["my-package"]
+npm = ["my-package"]
+nuget = ["MyPackage"]
+
+# Optional overrides of showcase/author.toml for this repository.
+# [author]
+# tagline_en = "..."

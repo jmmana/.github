@@ -1,0 +1,13 @@
+# The author strip every repository shows at the end of its README.
+# A repository can override any of these keys under [author] in its .github/showcase.toml.
+# An empty value hides that button.
+
+name = "Juan Manuel Castillo Pinto"
+tagline_en = "AI Engineer · RPA Architect · Agentic AI"
+tagline_es = "Ingeniero de IA · Arquitecto RPA · IA agéntica"
+
+linkedin = "https://www.linkedin.com/in/jmmana/"
+whatsapp = "+573502732433"
+telegram = ""                     # username without @
+email = "jmmana@gmail.com"
+website = "https://warlockcode.com"
