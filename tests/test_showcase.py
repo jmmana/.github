@@ -96,8 +96,10 @@ def test_chart_stacks_registries_and_animates_with_reduced_motion_respected() ->
     svg = chart.chart(series, days, "dark", "en")
     root = ET.fromstring(svg)
     assert "22" in (root.get("aria-label") or "")
-    assert len(root.findall(f".//{SVG}clipPath")) == 2
+    assert len(root.findall(f".//{SVG}clipPath")) == 3  # one per bar plus the sheen's
     assert "prefers-reduced-motion" in svg
+    # The bars carry no animation: a renderer that freezes the first frame still shows them.
+    assert all("sheen" in (g.get("class") or "sheen") for g in root.iter(f"{SVG}rect"))
     assert "Dec 1" in texts(svg) and "Dec 2" in texts(svg)
 
 

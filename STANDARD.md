@@ -78,7 +78,8 @@ card is never older than the registry's own page by more than about an hour.
   chart are exact.
 - **Themes.** Every themed image has a light and a dark file, which the README picks with
   `<picture>`. Contact buttons look the same in both themes.
-- **Motion.** Only the chart moves: its bars grow in once, and stay still under
+- **Motion.** Only the chart moves: a sheen sweeps once across bars that are always drawn at
+  full height, so a frozen first frame still shows the data. It never plays under
   `prefers-reduced-motion`.
 
 ## 6. Adopting the standard

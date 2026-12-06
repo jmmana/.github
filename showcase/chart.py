@@ -1,7 +1,8 @@
 """The README analytics chart: downloads per day for the last 30 days, stacked by registry.
 
-The bars grow in when the page loads (CSS inside the SVG, so it also works through GitHub's
-image proxy) and stand still for readers who ask for reduced motion.
+The bars are always drawn at full height, so a renderer that freezes the first frame still shows
+the data. The motion is decoration on top: one sheen sweeps across the bars when the page loads
+(CSS inside the SVG, which survives GitHub's image proxy) and never plays under reduced motion.
 """
 
 from datetime import date
@@ -63,15 +64,19 @@ def chart(series, days, theme="dark", lang="en", since=None):
     defs = "".join(
         gradient(f"g{r}", tuple(reversed(NUMBER[theme][r])), vertical=True) for r in registries
     )
+    sweep = RIGHT - LEFT + 260
     css = (
-        "<style>.bar{transform-box:fill-box;transform-origin:50% 100%;"
-        "animation:grow .8s cubic-bezier(.2,.8,.2,1) both}"
-        "@keyframes grow{from{transform:scaleY(0)}}"
-        "@media (prefers-reduced-motion:reduce){.bar{animation:none}}</style>"
+        "<style>.sheen{animation:sweep 1.9s cubic-bezier(.45,.05,.25,1) .35s both}"
+        f"@keyframes sweep{{to{{transform:translateX({sweep}px)}}}}"
+        "@media (prefers-reduced-motion:reduce){.sheen{animation:none}}</style>"
     )
     parts = [
         f"<defs>{gradient('bg', colors['bg'], vertical=True)}"
-        f"{gradient('sum', NUMBER[theme]['nuget'])}{defs}{glow(3)}</defs>",
+        f"{gradient('sum', NUMBER[theme]['nuget'])}{defs}{glow(3)}"
+        '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".5" stop-color="#fff" stop-opacity=".55"/>'
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>',
         style(),
         css,
         f'<rect x="6.5" y="4.5" width="{WIDTH - 13}" height="{HEIGHT - 9}" rx="16" fill="none" '
@@ -124,6 +129,7 @@ def chart(series, days, theme="dark", lang="en", since=None):
             f'text-anchor="middle" font-size="13" fill="{colors["text"]}" fill-opacity=".7">'
             f"{escape(words['empty'])}</text>"
         )
+    shapes = []
     for i, stack in enumerate(stacks):
         height = sum(stack) / top * (BOTTOM - TOP)
         if height <= 0:
@@ -138,12 +144,20 @@ def chart(series, days, theme="dark", lang="en", since=None):
                     f'<rect x="{x0:.2f}" y="{y:.2f}" width="{width:.2f}" height="{h:.2f}" '
                     f'fill="url(#g{r})"/>'
                 )
+        shape = (
+            f'<rect x="{x0:.2f}" y="{BOTTOM - height:.2f}" width="{width:.2f}" '
+            f'height="{height:.2f}" rx="{min(4, width / 2):.2f}"/>'
+        )
+        shapes.append(shape)
         parts.append(
-            f'<clipPath id="c{i}"><rect x="{x0:.2f}" y="{BOTTOM - height:.2f}" '
-            f'width="{width:.2f}" height="{height + 4:.2f}" rx="{min(4, width / 2):.2f}"/>'
-            "</clipPath>"
-            f'<g class="bar" style="animation-delay:{i * 18}ms">'
-            f'<g clip-path="url(#c{i})">{"".join(segments)}</g></g>'
+            f'<clipPath id="c{i}">{shape}</clipPath>'
+            f'<g clip-path="url(#c{i})">{"".join(segments)}</g>'
+        )
+    if shapes:
+        parts.append(
+            f'<clipPath id="bars">{"".join(shapes)}</clipPath><g clip-path="url(#bars)">'
+            f'<rect class="sheen" x="{LEFT - 200}" y="{TOP - 10}" width="140" '
+            f'height="{BOTTOM - TOP + 20}" fill="url(#sheen)" opacity=".7"/></g>'
         )
 
     if days:
