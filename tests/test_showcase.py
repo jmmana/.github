@@ -119,7 +119,7 @@ def test_author_card_embeds_the_logo() -> None:
 
 
 def test_buttons_use_their_label_or_the_value() -> None:
-    assert texts(author.button("linkedin", "", "es")) == ["Conecta en LinkedIn"]
+    assert texts(author.button("linkedin", "", "es")) == ["LinkedIn"]
     assert texts(author.button("email", "ada@example.com")) == ["ada@example.com"]
 
 

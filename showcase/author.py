@@ -33,12 +33,12 @@ AUTHOR = {
 KICKER = {"en": "BUILT BY", "es": "HECHO POR"}
 # Button color, icon color, label. Backgrounds keep white text at 4.5:1 or more.
 BUTTONS = {
-    "linkedin": ("#0a66c2", "#ffffff", {"en": "Connect on LinkedIn", "es": "Conecta en LinkedIn"}),
-    "whatsapp": ("#075e54", "#25d366", {"en": "Chat on WhatsApp", "es": "Escríbeme por WhatsApp"}),
+    "linkedin": ("#0a66c2", "#ffffff", {"en": "LinkedIn", "es": "LinkedIn"}),
+    "whatsapp": ("#075e54", "#25d366", {"en": "WhatsApp", "es": "WhatsApp"}),
     "telegram": (
         "#1c74b8",
         "#ffffff",
-        {"en": "Message on Telegram", "es": "Escríbeme por Telegram"},
+        {"en": "Telegram", "es": "Telegram"},
     ),
     "email": (SLATE, ORANGE, None),  # the label is the address itself
     "website": (SLATE, None, None),  # the label is the host; the icon is the logo
